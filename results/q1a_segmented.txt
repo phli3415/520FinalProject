@@ -1,0 +1,26 @@
+Q1a segmented regression on log weekly adoptions (main sample, UTC)
+
+[total]  n = 37 weeks
+  break week        : 2026-03-02 00:00:00
+  growth before     : +17.2% / week  (doubling every 4.4 weeks)
+  growth after      : +0.9% / week
+  slope change b2   : -0.150  95% CI [-0.173, -0.127]  z = -13.0, naive p = 1e-38
+  BIC segmented/line: -114.8 / -55.0  (lower is better; diff 59.8)
+
+[existing_repo]  n = 37 weeks
+  break week        : 2026-03-02 00:00:00
+  growth before     : +16.6% / week  (doubling every 4.5 weeks)
+  growth after      : +1.9% / week
+  slope change b2   : -0.135  95% CI [-0.158, -0.112]  z = -11.5, naive p = 8e-31
+  BIC segmented/line: -114.0 / -61.4  (lower is better; diff 52.6)
+
+[new_repo]  n = 37 weeks
+  break week        : 2026-03-02 00:00:00
+  growth before     : +18.1% / week  (doubling every 4.2 weeks)
+  growth after      : +0.3% / week
+  slope change b2   : -0.164  95% CI [-0.190, -0.138]  z = -12.4, naive p = 2e-35
+  BIC segmented/line: -105.2 / -48.1  (lower is better; diff 57.1)
+
+Monthly, 2025-10 -> 2026-03: avg month-over-month growth +96% (doubling every 1.0 months); 316 -> 9,198 adoptions/month.
+
+Note: naive p ignores that the break week was searched; BIC gap is the safer evidence.
