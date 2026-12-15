@@ -1,0 +1,4 @@
+category,category_display,count,percent,ci_95_lower,ci_95_upper,total,dimension
+operational,Operational,164,54.666666666666664,49.00984751392918,60.20548475464172,300,context
+distribution,Distribution,110,36.666666666666664,31.41415065082282,42.25632858183173,300,context
+personal_config,Personal configuration,26,8.666666666666668,5.982889751804311,12.39559586942483,300,context
