@@ -58,12 +58,16 @@ script.
 
 | File | Contents |
 |---|---|
-| `q2_sample.csv` | All 330 sampled skills: `Q2-001` to `Q2-030` unused (reserved for the skipped calibration), `Q2-031` to `Q2-330` for labeling |
-| `q2_skill_texts/Q2-xxx.md` | Full skill text as collected in July 2026 |
-| `q2_labels_rater_YourName.csv` | Blank template for the 300 labeling skills |
-| `q2_summary.txt` | Pool funnel and checks |
+| `DataProcessing/q2_sample.csv` | All 330 sampled skills: `Q2-001` to `Q2-030` unused (reserved for the skipped calibration), `Q2-031` to `Q2-330` for labeling |
+| `DataProcessing/q2_skill_texts/Q2-xxx.md` | Full skill text as collected in July 2026 |
+| `DataProcessing/q2_labels_rater_YourName.csv` | Blank template for the 300 labeling skills |
+| `DataProcessing/q2_summary.txt` | Pool funnel and checks |
+| `DataProcessing/q2_agreement.txt` | Inter-rater agreement statistics calculated using the three formal raters |
+| `DataProcessing/q2_labels_merged.csv` | Every rater's labels side by side |
+| `DataProcessing/q2_final_labels.csv` | Final labels by majority vote, with each vote and how it was decided |
+| `DataProcessing/q2_final_summary.txt` | Counts of unanimous, majority, and random decisions |
 
-Follow `Q2AnnotationGuideline.txt` in this folder. Copy the template and
+Follow `DataProcessing/Q2AnnotationGuideline.txt` in this folder. Copy the template and
 replace `YourName` with your own name. `Q2-001` to `Q2-030` are not labeled,
 because the team skipped calibration. Label from the saved
 text in `q2_skill_texts/`, not from the GitHub link. The
@@ -75,17 +79,40 @@ Fill in `purpose`, `context`, and optionally `notes`. Do not change
 
 ### After labeling
 
-The completed sheets are in `LabeledData/`. `q2_labels.py` lists them and
+The completed sheets are in `DataProcessing/LabeledData/`. `q2_labels.py` lists them and
 names the raters whose labels decide the final labels.
+
+Run the following commands from the project root:
 
 ```
 .venv\Scripts\python.exe DataProcessing\q2_agreement.py
 .venv\Scripts\python.exe DataProcessing\q2_final_labels.py
 ```
+`DataProcessing/q2_agreement.py` calculates the inter-rater agreement using the three formal raters.
+`DataProcessing/q2_final_labels.py` produces the final labels using majority vote when at least two raters agree; when all three raters disagree, one of the three labels is selected at random using a fixed seed (520), making the decision reproducible across runs.
+These scripts require the annotation files in `LabeledData/`, but do not require the DuckDB database.
+
+### Final descriptive and statistical analysis
+
+After generating `q2_final_labels.csv`, run:
+
+```
+.venv\Scripts\python.exe DataProcessing\analyze_q2.py
+```
+
+This script reads `DataProcessing/output/q2_final_labels.csv` and analyzes the 300 final labels. It does not require the DuckDB database or the original skill dataset.
+The script produces:
 
 | File | Contents |
-|---|---|
-| `q2_agreement.txt` | Fleiss' and Cohen's kappa, for all raters and for the final raters |
-| `q2_labels_merged.csv` | Every rater's labels side by side |
-| `q2_final_labels.csv` | Final labels by majority vote, with each vote and how it was decided |
-| `q2_final_summary.txt` | Counts of unanimous, majority, and random decisions |
+| --- | --- |
+| `DataProcessing/output/tables/q2_purpose_frequency.csv` | Purpose-category counts, percentages, and 95% Wilson confidence intervals |
+| `DataProcessing/output/tables/q2_context_frequency.csv` | Repository-context counts, percentages, and 95% Wilson confidence intervals |
+| `DataProcessing/output/tables/q2_purpose_context_counts_top6.csv` | Counts crossing the six most frequent purpose categories with the three context categories |
+| `DataProcessing/output/tables/q2_purpose_context_row_percent_top6.csv` | Row percentages for the same cross-tabulation |
+| `DataProcessing/output/figures/fig_q2_purpose_distribution.png` | Purpose-category distribution |
+| `DataProcessing/output/figures/fig_q2_context_distribution.png` | Repository-context distribution |
+| `DataProcessing/output/figures/fig_q2_purpose_context_heatmap.png` | Purpose-context cross-tabulation heatmap |
+| `DataProcessing/output/q2_analysis_summary.txt` | Summary of frequencies, confidence intervals, and purpose-context association statistics |
+
+The purpose-context association analysis reports the Pearson chi-square statistic, degrees of freedom, p-value, Cramer's V, and expected-cell counts. The cross-tabulation includes only the six most frequent purpose categories.
+Inter-rater agreement is calculated separately by `DataProcessing/q2_agreement.py` using the original independent ratings. The frequency tables and purpose-context association analysis use the final labels produced by q2_final_labels.py.

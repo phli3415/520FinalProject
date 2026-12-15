@@ -46,7 +46,9 @@ Expected from `q1_build_base.py`: 52,068 repos; 51,410 in the Q1a sample; 11,323
 
 Expected from `q1b_early_adopters.py`: 11,323 repos (early 1,743; middle 3,586; late 5,994).
 
-## Q2 sample, labels and agreement (`DataProcessing/`)
+## Q2 sample, labels, agreement and analysis (`DataProcessing/`)
+
+### Sampling
 
 These scripts read a local DuckDB build of the dataset (`DB/gitskills.duckdb`,
 about 29 GB, git-ignored). Build it once from the project root:
@@ -56,14 +58,26 @@ about 29 GB, git-ignored). Build it once from the project root:
 .venv/bin/python DB/scripts/import_duckdb.py # DB/gitskills.duckdb
 ```
 
-Then:
+Then generate the sample:
 
 ```bash
 .venv/bin/python DataProcessing/q2_build_sample.py   # 330-skill sample, skill texts, blank labeling sheet
+```
+This produces a 330-skill sample. The first 30 skills were reserved for calibration, which the team did not conduct; the remaining 300 skills were used for formal annotation.
+
+### Agreement and final labels
+
+The completed annotation sheets are stored in `DataProcessing/LabeledData/`. The formal analysis uses three raters: Jasper, Shahoj, and Swagat. Patrick's annotations were excluded before calculating formal inter-rater agreement.
+
+Run:
+
+```bash
 .venv/bin/python DataProcessing/q2_agreement.py      # Fleiss' / Cohen's kappa from DataProcessing/LabeledData/
 .venv/bin/python DataProcessing/q2_final_labels.py   # final labels by majority of three raters
 .venv/bin/python DataProcessing/make_slide_figures.py # method figures
 ```
+
+These scripts calculate inter-rater agreement and produce the final labels using the three formal raters. Final labels are assigned by majority vote when at least two raters agree; when all three assign different labels, one of the three labels is selected at random using a fixed seed (520), making the tie-breaking decisions reproducible across runs.
 
 `q2_agreement.py` and `q2_final_labels.py` need only the files in
 `DataProcessing/LabeledData/`, not the database. The annotation guideline is
@@ -72,12 +86,25 @@ are in `Q2Plan.txt`. `DataProcessing/q1_build_adoption.py` builds the same Q1
 table as `scripts/q1_build_base.py` from the local database, following `Q1Plan.txt`.
 See `DataProcessing/README.md` for every output file.
 
+Once `DataProcessing/output/q2_final_labels.csv` has been generated, run:
+
+```bash
+.venv/bin/python DataProcessing/analyze_q2.py
+```
+
+This script does not require the DuckDB database. It analyzes the 300 final labels and generates purpose and repository-context frequency tables, 95% Wilson confidence intervals, a cross-tabulation of the six most frequent purposes against repository context, a Pearson chi-square test, Cramer's V, and three figures.
+
 | Report item | Script | Output |
 |---|---|---|
-| RQ2 sampling funnel (1,601,100 → 300) | `q2_build_sample.py` | `DataProcessing/output/q2_summary.txt`, `q2_sample.csv` |
-| Inter-rater agreement (all four and three raters) | `q2_agreement.py` | `DataProcessing/output/q2_agreement.txt`, `q2_labels_merged.csv` |
-| Final purpose and context labels | `q2_final_labels.py` | `DataProcessing/output/q2_final_labels.csv`, `q2_final_summary.txt` |
-| Pipeline, history coverage and Q1 funnel figures | `make_slide_figures.py` | `DataProcessing/output/figures/*.png` |
+| RQ2 sampling funnel (1,601,100 → 300) | `DataProcessing/q2_build_sample.py` | `DataProcessing/output/q2_summary.txt`, `DataProcessing/q2_sample.csv` |
+| Inter-rater agreement (three formal raters) | `DataProcessing/q2_agreement.py` | `DataProcessing/output/q2_agreement.txt`, `DataProcessing/q2_labels_merged.csv` |
+| Final purpose and context labels | `DataProcessing/q2_final_labels.py` | `DataProcessing/output/q2_final_labels.csv`, `DataProcessing/q2_final_summary.txt` |
+| Purpose frequencies and 95% Wilson confidence intervals | `DataProcessing/analyze_q2.py` | `DataProcessing/output/tables/q2_purpose_frequency.csv` |
+| Repository-context frequencies and 95% Wilson confidence intervals | `DataProcessing/analyze_q2.py` | `DataProcessing/output/tables/q2_context_frequency.csv` |
+| Purpose-context cross-tabulation | `DataProcessing/analyze_q2.py` | `DataProcessing/output/tables/q2_purpose_context_counts_top6.csv`, `DataProcessing/output/tables/q2_purpose_context_row_percent_top6.csv` |
+| Purpose-context association test | `DataProcessing/analyze_q2.py` | `DataProcessing/output/q2_analysis_summary.txt` |
+| Purpose, context, and association figures | `DataProcessing/analyze_q2.py` | `DataProcessing/output/figures/fig_q2_*.png` |
+| Pipeline, history coverage and Q1 funnel figures | `DataProcessing/make_slide_figures.py` | `DataProcessing/output/figures/*.png` |
 
 
 ## Layout

@@ -1,0 +1,48 @@
+RQ2 reproducibility analysis
+============================
+Input: DataProcessing\output\q2_final_labels.csv
+Annotated skills: 300
+
+Purpose category frequencies
+-----------------------------
+   category_display  count percent ci_95_lower ci_95_upper
+Code implementation     50   16.67       12.88       21.30
+   Tool integration     37   12.33        9.08       16.54
+  Research analysis     33   11.00        7.94       15.05
+  Testing/debugging     29    9.67        6.82       13.54
+         Agent meta     29    9.67        6.82       13.54
+    Writing content     28    9.33        6.54       13.16
+    Domain guidance     27    9.00        6.26       12.78
+        Code review     17    5.67        3.57        8.89
+           Planning     15    5.00        3.05        8.08
+        Release ops     13    4.33        2.55        7.27
+    Version control     11    3.67        2.06        6.45
+              Other      8    2.67        1.36        5.17
+           Security      3    1.00        0.34        2.90
+
+Repository-context frequencies
+-------------------------------
+      category_display  count percent ci_95_lower ci_95_upper
+           Operational    164   54.67       49.01       60.21
+          Distribution    110   36.67       31.41       42.26
+Personal configuration     26    8.67        5.98       12.40
+
+Purpose x context: six most frequent purposes
+----------------------------------------------
+N = 206
+                     Operational  Distribution  Personal configuration
+Code implementation           36            11                       3
+Tool integration              20            13                       4
+Research analysis             19            12                       2
+Testing/debugging             25             4                       0
+Agent meta                    10            15                       4
+Writing content                9            17                       2
+Pearson chi-square = 30.205576
+Degrees of freedom = 10
+p-value = 0.000792755989
+Cramer's V = 0.270767
+Expected cells below 5 = 6/18
+Expected cells below 1 = 0/18
+
+Note: Inter-rater agreement is calculated separately by DataProcessing/q2_agreement.py.
+Frequency tables and the purpose-context association use final labels.
