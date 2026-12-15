@@ -1,0 +1,28 @@
+Q1 data processing summary
+==========================
+
+Sample funnel (Q1Plan.txt, Section 3)
+All repositories                                                282,200
+Has at least one canonical file                                  67,168
+Has commit history for a canonical file                          58,561
+Adopted 2025-10-01 to 2026-06-30 (UTC)                           52,075
+Has repository metadata                                          52,068
+Has 100 files or fewer (Q1a main sample)                         51,410
+Created before 2025-10-01 (Q1b sample)                           11,323
+
+Adopter types (Step 3.7, all 52,068 repositories)
+new_repo                                                         22,643
+existing_repo                                                    26,789
+ambiguous                                                         2,636
+
+Q1b periods (Step 3.9)
+early                                                             1,743
+middle                                                            3,586
+late                                                              5,994
+
+Robustness subsets (Section 6)
+full_history = true in the date window                           45,507
+All repositories with any history                               113,834
+Repositories with history for every file                         49,098
+
+Not produced: activity (Step 5.3) needs the optional GitHub GraphQL script.

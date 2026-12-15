@@ -12,3 +12,16 @@ STATE.md
 LEARN.md
 spec/
 *.pdf
+# local DuckDB build of the dataset (see DataProcessing/README.md)
+*.duckdb
+*.duckdb.wal
+DB/raw/
+DB/.cache/
+DB/*.log
+# full skill texts: copies of third-party files under their own licenses;
+# regenerate with DataProcessing/q2_build_sample.py
+DataProcessing/output/q2_skill_texts/
+# blank template copies, archives, superseded LaTeX draft
+DataProcessing/output/q2_labels_rater_*_*.csv
+*.zip
+Report/

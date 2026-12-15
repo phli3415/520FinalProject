@@ -1,0 +1,34 @@
+Q2 final labels
+===============
+
+Raters: Jasper, Shahoj, Swagat
+Rule: majority vote; when all raters differ, random draw (seed 520)
+
+PURPOSE
+  unanimous   230
+  majority     64
+  random        6
+  Final label counts
+    code_implementation     50
+    tool_integration        37
+    research_analysis       33
+    testing_debugging       29
+    agent_meta              29
+    writing_content         28
+    domain_guidance         27
+    code_review             17
+    planning                15
+    release_ops             13
+    version_control         11
+    other                    8
+    security                 3
+
+CONTEXT
+  unanimous   242
+  majority     56
+  random        2
+  Final label counts
+    operational            164
+    distribution           110
+    personal_config         26
+

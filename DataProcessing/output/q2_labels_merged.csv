@@ -1,0 +1,301 @@
+﻿sample_id,purpose_Jasper,context_Jasper,notes_Jasper,purpose_Shahoj,context_Shahoj,notes_Shahoj,purpose_Patrick,context_Patrick,notes_Patrick,purpose_Swagat,context_Swagat,notes_Swagat
+Q2-031,tool_integration,operational,,tool_integration,operational,,code_implementation,,,agent_meta,distribution,
+Q2-032,writing_content,distribution,,writing_content,operational,repo is course slides; skill writes content for it,tool_integration,,,writing_content,distribution,
+Q2-033,tool_integration,personal_config,,tool_integration,personal_config,,release_ops,,,tool_integration,personal_config,
+Q2-034,planning,operational,"Repository is for a portfolio website, arguably a project designed to be viewed/installed. Labeled as 'operational'",planning,operational,,research_analysis,,,planning,operational,
+Q2-035,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-036,writing_content,operational,,writing_content,operational,,writing_content,,,writing_content,operational,
+Q2-037,planning,distribution,,version_control,distribution,borderline planning,version_control,,,version_control,distribution,
+Q2-038,agent_meta,distribution,,agent_meta,distribution,prompt optimization loop,research_analysis,,,agent_meta,distribution,
+Q2-039,planning,operational,,code_implementation,operational,,other,,,code_implementation,operational,
+Q2-040,planning,operational,,planning,operational,project status report,writing_content,,,planning,operational,
+Q2-041,release_ops,operational,,release_ops,operational,install/setup of a tool,agent_meta,,,tool_integration,operational,
+Q2-042,domain_guidance,distribution,,agent_meta,distribution,help guide for the skill pack itself,agent_meta,,,planning,distribution,
+Q2-043,code_implementation,operational,,code_implementation,operational,,code_review,,,code_implementation,operational,
+Q2-044,testing_debugging,operational,repo unavailable,code_review,operational,,agent_meta,,,agent_meta,operational,repo unavailable
+Q2-045,writing_content,distribution,,writing_content,distribution,,writing_content,,,writing_content,distribution,
+Q2-046,testing_debugging,operational,,testing_debugging,operational,,agent_meta,,,testing_debugging,operational,
+Q2-047,code_implementation,operational,repo unavailable,code_implementation,operational,,code_implementation,,,code_implementation,operational,repo unavailable
+Q2-048,code_implementation,operational,,code_implementation,operational,,agent_meta,,,domain_guidance,operational,
+Q2-049,tool_integration,operational,,tool_integration,operational,borderline planning,code_implementation,,,tool_integration,operational,
+Q2-050,release_ops,operational,,research_analysis,operational,borderline release_ops,code_review,,,research_analysis,operational,
+Q2-051,version_control,distribution,,version_control,distribution,PR description writing,version_control,,,writing_content,distribution,
+Q2-052,tool_integration,distribution,,tool_integration,distribution,,code_implementation,,,tool_integration,distribution,
+Q2-053,research_analysis,distribution,,research_analysis,distribution,,agent_meta,,,agent_meta,distribution,
+Q2-054,release_ops,personal_config,,release_ops,distribution,,security,,,release_ops,distribution,
+Q2-055,tool_integration,distribution,,tool_integration,distribution,,agent_meta,,,tool_integration,distribution,
+Q2-056,writing_content,personal_config,,writing_content,operational,,code_implementation,,,writing_content,operational,repo unavailable
+Q2-057,code_review,operational,,code_review,operational,,code_review,,,code_review,operational,
+Q2-058,research_analysis,operational,,research_analysis,operational,,domain_guidance,,,research_analysis,operational,
+Q2-059,code_implementation,operational,,domain_guidance,operational,,domain_guidance,,,domain_guidance,operational,
+Q2-060,writing_content,distribution,,writing_content,distribution,,domain_guidance,,,writing_content,distribution,
+Q2-061,code_implementation,personal_config,,code_implementation,operational,,code_implementation,,,code_implementation,operational,repo unavailable
+Q2-062,tool_integration,operational,,tool_integration,operational,,agent_meta,,,tool_integration,operational,
+Q2-063,tool_integration,operational,,tool_integration,operational,,agent_meta,,,version_control,operational,
+Q2-064,tool_integration,personal_config,,tool_integration,personal_config,,agent_meta,,,tool_integration,distribution,
+Q2-065,planning,operational,,planning,operational,,agent_meta,,,planning,operational,
+Q2-066,code_implementation,distribution,repo unavailable,code_implementation,distribution,,agent_meta,,,code_implementation,distribution,repo unavailable
+Q2-067,other,operational,Example skill that demonstrates basic skill file structure,other,operational,unclear: example placeholder skill,agent_meta,,,agent_meta,operational,
+Q2-068,version_control,personal_config,,version_control,personal_config,,version_control,,,version_control,personal_config,
+Q2-069,agent_meta,operational,,research_analysis,operational,,agent_meta,,,research_analysis,distribution,
+Q2-070,code_review,operational,,code_review,operational,,agent_meta,,,code_review,operational,
+Q2-071,writing_content,operational,repo unavailable,writing_content,operational,,code_review,,,writing_content,operational,repo unavailable
+Q2-072,research_analysis,distribution,,research_analysis,distribution,,writing_content,,,research_analysis,distribution,
+Q2-073,testing_debugging,operational,,testing_debugging,operational,borderline release_ops,testing_debugging,,,testing_debugging,operational,
+Q2-074,agent_meta,distribution,,agent_meta,distribution,,agent_meta,,,agent_meta,distribution,
+Q2-075,planning,operational,,planning,operational,broad advisor; borderline other,agent_meta,,,planning,operational,
+Q2-076,code_implementation,operational,,code_implementation,operational,borderline domain_guidance,code_review,,,domain_guidance,operational,
+Q2-077,planning,personal_config,,research_analysis,personal_config,,agent_meta,,,research_analysis,operational,
+Q2-078,code_implementation,operational,,domain_guidance,operational,,agent_meta,,,domain_guidance,operational,
+Q2-079,code_implementation,operational,,domain_guidance,operational,,code_implementation,,,domain_guidance,operational,
+Q2-080,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-081,research_analysis,distribution,,research_analysis,distribution,,agent_meta,,,research_analysis,personal_config,repo unavailable
+Q2-082,code_review,distribution,,code_review,distribution,,code_review,,,code_review,distribution,
+Q2-083,research_analysis,operational,,research_analysis,distribution,study notes and flashcards,agent_meta,,,research_analysis,distribution,
+Q2-084,code_implementation,operational,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-085,code_implementation,operational,repo unavailable,code_implementation,operational,,agent_meta,,,domain_guidance,operational,repo unavailable
+Q2-086,security,operational,,security,operational,auth/trust-boundary checklist; borderline code_review,writing_content,,,security,operational,
+Q2-087,planning,operational,,planning,operational,design-decision critique; borderline agent_meta,writing_content,,,agent_meta,distribution,
+Q2-088,version_control,distribution,repo unavailable,version_control,distribution,,other,,,version_control,personal_config,repo unavailable
+Q2-089,writing_content,distribution,repo unavailable,writing_content,distribution,,code_implementation,,,writing_content,personal_config,repo unavailable
+Q2-090,security,operational,,security,operational,,other,,,security,operational,repo unavailable
+Q2-091,domain_guidance,operational,repo unavailable,code_implementation,operational,borderline domain_guidance,other,,,domain_guidance,operational,repo unavailable
+Q2-092,tool_integration,operational,,tool_integration,operational,trivial: opens a folder,other,,,other,distribution,"just opens a folder, no real task"
+Q2-093,code_review,personal_config,,code_review,personal_config,,agent_meta,,,code_review,personal_config,repo unavailable
+Q2-094,tool_integration,distribution,,tool_integration,distribution,,domain_guidance,,,tool_integration,distribution,
+Q2-095,writing_content,distribution,,writing_content,distribution,code documentation conventions; borderline domain_guidance,other,,,writing_content,distribution,
+Q2-096,planning,operational,,planning,distribution,,other,,,planning,distribution,
+Q2-097,testing_debugging,operational,repo unavailable,testing_debugging,operational,,writing_content,,,testing_debugging,operational,repo unavailable
+Q2-098,domain_guidance,distribution,,domain_guidance,distribution,,testing_debugging,,,domain_guidance,distribution,
+Q2-099,domain_guidance,operational,,domain_guidance,operational,,agent_meta,,,domain_guidance,operational,
+Q2-100,planning,operational,,research_analysis,personal_config,note capture; borderline other,writing_content,,,agent_meta,distribution,
+Q2-101,code_implementation,operational,,code_implementation,operational,writes Turtle intent specs,writing_content,,,other,operational,"writes formal intent files; not really code, docs or planning"
+Q2-102,research_analysis,operational,,research_analysis,operational,,agent_meta,,,agent_meta,operational,
+Q2-103,tool_integration,distribution,,planning,distribution,issue with acceptance criteria,version_control,,,planning,distribution,repo unavailable
+Q2-104,agent_meta,distribution,repo unavailable,agent_meta,distribution,borderline version_control,agent_meta,,,version_control,distribution,repo unavailable
+Q2-105,research_analysis,operational,repo unavailable,research_analysis,operational,,writing_content,,,research_analysis,distribution,repo unavailable
+Q2-106,code_implementation,operational,,tool_integration,operational,,agent_meta,,,tool_integration,operational,
+Q2-107,code_review,distribution,,code_review,distribution,,agent_meta,,,code_review,distribution,
+Q2-108,testing_debugging,operational,,testing_debugging,operational,,code_implementation,,,testing_debugging,operational,
+Q2-109,planning,distribution,,research_analysis,operational,,other,,,research_analysis,operational,
+Q2-110,code_implementation,personal_config,repo unavailable,code_implementation,personal_config,,agent_meta,,,code_implementation,personal_config,repo unavailable
+Q2-111,research_analysis,operational,,research_analysis,operational,,other,,,research_analysis,operational,
+Q2-112,tool_integration,operational,,tool_integration,operational,,code_implementation,,,tool_integration,operational,
+Q2-113,code_implementation,operational,repo unavailable,code_implementation,operational,,code_implementation,,,code_implementation,operational,repo unavailable
+Q2-114,planning,distribution,,planning,distribution,session catch-up from handoff files,code_implementation,,,planning,distribution,
+Q2-115,research_analysis,operational,,research_analysis,operational,,agent_meta,,,tool_integration,operational,
+Q2-116,writing_content,distribution,,writing_content,distribution,,code_review,,,writing_content,distribution,
+Q2-117,code_review,operational,,code_review,operational,,code_review,,,code_review,operational,repo unavailable
+Q2-118,domain_guidance,personal_config,,planning,personal_config,borderline domain_guidance,code_implementation,,,domain_guidance,personal_config,
+Q2-119,agent_meta,operational,,agent_meta,distribution,,other,,,agent_meta,distribution,
+Q2-120,agent_meta,operational,,agent_meta,operational,borderline release_ops,agent_meta,,,agent_meta,personal_config,
+Q2-121,code_implementation,distribution,,research_analysis,distribution,text preprocessing; borderline code_implementation,code_implementation,,,other,distribution,text cleanup before processing; nothing gets analyzed
+Q2-122,research_analysis,distribution,,research_analysis,personal_config,,agent_meta,,,research_analysis,distribution,
+Q2-123,code_implementation,operational,,code_implementation,operational,,other,,,code_implementation,operational,
+Q2-124,domain_guidance,distribution,,domain_guidance,distribution,,agent_meta,,,domain_guidance,distribution,
+Q2-125,agent_meta,distribution,,agent_meta,personal_config,,agent_meta,,,agent_meta,personal_config,sets persistent agent communication and response-style rules
+Q2-126,code_review,distribution,,code_review,distribution,,agent_meta,,,code_review,distribution,
+Q2-127,testing_debugging,operational,,testing_debugging,operational,,release_ops,,,testing_debugging,operational,
+Q2-128,code_implementation,distribution,,code_implementation,distribution,,code_implementation,,,code_implementation,distribution,
+Q2-129,agent_meta,distribution,,agent_meta,operational,,code_review,,,agent_meta,distribution,
+Q2-130,agent_meta,operational,,agent_meta,operational,,code_review,,,agent_meta,operational,
+Q2-131,testing_debugging,distribution,,testing_debugging,distribution,,code_implementation,,,testing_debugging,distribution,repo unavailable
+Q2-132,tool_integration,operational,multiple projects in one repo,tool_integration,operational,,agent_meta,,,tool_integration,personal_config,
+Q2-133,research_analysis,operational,,research_analysis,operational,classifies emails,other,,,research_analysis,operational,
+Q2-134,version_control,operational,,version_control,operational,,code_review,,,version_control,operational,
+Q2-135,tool_integration,operational,,tool_integration,operational,borderline research_analysis,code_implementation,,,tool_integration,operational,
+Q2-136,agent_meta,distribution,,code_implementation,distribution,,agent_meta,,,code_implementation,distribution,
+Q2-137,code_implementation,operational,,code_implementation,operational,,code_review,,,code_implementation,operational,
+Q2-138,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-139,code_implementation,distribution,,code_implementation,distribution,borderline domain_guidance,code_implementation,,,domain_guidance,distribution,
+Q2-140,writing_content,distribution,,writing_content,personal_config,,tool_integration,,,writing_content,distribution,repo unavailable
+Q2-141,agent_meta,operational,,agent_meta,operational,,agent_meta,,,agent_meta,operational,
+Q2-142,release_ops,operational,,writing_content,operational,changelog outside a release process,code_review,,,writing_content,operational,repo unavailable
+Q2-143,writing_content,distribution,,writing_content,distribution,scores prose for AI patterns,code_review,,,research_analysis,distribution,
+Q2-144,tool_integration,operational,repo unavailable,tool_integration,operational,,research_analysis,,,research_analysis,operational,repo unavailable
+Q2-145,planning,distribution,repo unavailable,planning,distribution,architecture design,code_implementation,,,planning,distribution,repo unavailable
+Q2-146,agent_meta,operational,,agent_meta,operational,,research_analysis,,,agent_meta,operational,
+Q2-147,agent_meta,distribution,,agent_meta,distribution,,other,,,agent_meta,distribution,
+Q2-148,code_implementation,operational,,domain_guidance,operational,,code_implementation,,,domain_guidance,operational,
+Q2-149,writing_content,operational,,writing_content,operational,,tool_integration,,,writing_content,distribution,
+Q2-150,writing_content,distribution,,writing_content,operational,,research_analysis,,,writing_content,distribution,
+Q2-151,code_implementation,operational,,domain_guidance,operational,,domain_guidance,,,domain_guidance,operational,
+Q2-152,agent_meta,operational,,agent_meta,operational,migrates agent memories and config,tool_integration,,,agent_meta,operational,
+Q2-153,tool_integration,operational,repo unavailable,tool_integration,operational,,agent_meta,,,tool_integration,operational,repo unavailable
+Q2-154,tool_integration,distribution,,tool_integration,distribution,,research_analysis,,,tool_integration,distribution,
+Q2-155,release_ops,distribution,,release_ops,distribution,,release_ops,,,release_ops,distribution,
+Q2-156,release_ops,operational,,writing_content,operational,,code_review,,,writing_content,operational,
+Q2-157,tool_integration,operational,,tool_integration,operational,image generation via API; no closer category,other,,,other,operational,"makes images; the API is just how, so not tool_integration"
+Q2-158,agent_meta,distribution,repo unavailable,agent_meta,distribution,,planning,,,agent_meta,distribution,repo unavailable
+Q2-159,research_analysis,operational,"a project to determine how useful a skill file is, rather than existing primarily to share skills",domain_guidance,distribution,borderline research_analysis,research_analysis,,,domain_guidance,operational,
+Q2-160,tool_integration,distribution,,tool_integration,distribution,,release_ops,,,tool_integration,distribution,
+Q2-161,code_implementation,operational,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-162,domain_guidance,distribution,,domain_guidance,distribution,,code_implementation,,,domain_guidance,distribution,repo unavailable
+Q2-163,tool_integration,distribution,,tool_integration,distribution,,domain_guidance,,,tool_integration,distribution,
+Q2-164,planning,distribution,,other,personal_config,domain engineering task,domain_guidance,,,other,personal_config,"battery wiring optimization, not a software task"
+Q2-165,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-166,code_implementation,distribution,,code_implementation,distribution,,writing_content,,,code_implementation,distribution,
+Q2-167,writing_content,operational,,writing_content,operational,,writing_content,,,writing_content,distribution,
+Q2-168,code_implementation,operational,repo unavailable,code_implementation,operational,,writing_content,,,code_implementation,operational,
+Q2-169,release_ops,operational,,release_ops,operational,,code_implementation,,,release_ops,operational,
+Q2-170,code_implementation,distribution,,code_implementation,operational,,writing_content,,,code_implementation,operational,
+Q2-171,testing_debugging,distribution,,testing_debugging,distribution,,security,,,agent_meta,distribution,
+Q2-172,research_analysis,operational,,research_analysis,operational,,other,,,research_analysis,operational,
+Q2-173,agent_meta,operational,repo unavailable,agent_meta,operational,,other,,,agent_meta,operational,repo unavailable
+Q2-174,testing_debugging,operational,,testing_debugging,operational,,writing_content,,,testing_debugging,operational,
+Q2-175,tool_integration,personal_config,,tool_integration,personal_config,,writing_content,,,tool_integration,personal_config,repo unavailable
+Q2-176,research_analysis,distribution,,research_analysis,distribution,,research_analysis,,,research_analysis,distribution,
+Q2-177,research_analysis,operational,,research_analysis,operational,domain matching task; borderline other,other,,,research_analysis,operational,
+Q2-178,release_ops,operational,,release_ops,operational,,writing_content,,,release_ops,operational,
+Q2-179,version_control,operational,repo unavailable,version_control,operational,,version_control,,,version_control,operational,repo unavailable
+Q2-180,research_analysis,operational,,research_analysis,operational,,code_review,,,research_analysis,operational,
+Q2-181,research_analysis,distribution,,research_analysis,distribution,borderline tool_integration,research_analysis,,,tool_integration,distribution,
+Q2-182,planning,operational,,domain_guidance,operational,borderline planning,writing_content,,,domain_guidance,operational,
+Q2-183,code_implementation,operational,,code_implementation,operational,,agent_meta,,,code_implementation,operational,
+Q2-184,writing_content,personal_config,,writing_content,personal_config,,writing_content,,,writing_content,personal_config,
+Q2-185,release_ops,operational,repo unavailable,release_ops,operational,fixes CI on dependency PRs,version_control,,,release_ops,personal_config,repo unavailable
+Q2-186,code_implementation,distribution,,code_implementation,distribution,,other,,,code_implementation,distribution,
+Q2-187,version_control,distribution,,version_control,distribution,,version_control,,,version_control,distribution,
+Q2-188,domain_guidance,operational,,domain_guidance,operational,,other,,,domain_guidance,operational,
+Q2-189,testing_debugging,personal_config,,code_implementation,personal_config,full TDD dev workflow; borderline testing_debugging,release_ops,,,code_implementation,personal_config,
+Q2-190,testing_debugging,operational,repo unavailable,testing_debugging,operational,change-impact verification,code_review,,,testing_debugging,operational,repo unavailable
+Q2-191,code_implementation,distribution,,code_implementation,distribution,,code_review,,,code_implementation,distribution,
+Q2-192,planning,operational,,planning,operational,borderline agent_meta (delegates to sub-agents),agent_meta,,,planning,operational,
+Q2-193,research_analysis,operational,,research_analysis,operational,,research_analysis,,,research_analysis,operational,
+Q2-194,research_analysis,operational,,research_analysis,operational,,research_analysis,,,research_analysis,operational,
+Q2-195,tool_integration,operational,,tool_integration,operational,,tool_integration,,,tool_integration,operational,
+Q2-196,testing_debugging,operational,,testing_debugging,operational,,version_control,,,testing_debugging,operational,
+Q2-197,testing_debugging,operational,,testing_debugging,operational,,code_review,,,testing_debugging,operational,
+Q2-198,tool_integration,distribution,,other,distribution,operating a physical appliance,agent_meta,,,domain_guidance,distribution,
+Q2-199,domain_guidance,distribution,,domain_guidance,distribution,,domain_guidance,,,domain_guidance,distribution,
+Q2-200,agent_meta,distribution,,agent_meta,personal_config,,research_analysis,,,agent_meta,distribution,
+Q2-201,domain_guidance,operational,,domain_guidance,operational,general dev workflow guidance,version_control,,,domain_guidance,operational,
+Q2-202,writing_content,distribution,,writing_content,personal_config,,writing_content,,,writing_content,distribution,
+Q2-203,planning,distribution,,planning,operational,,agent_meta,,,planning,distribution,
+Q2-204,research_analysis,operational,,research_analysis,operational,,research_analysis,,,research_analysis,operational,
+Q2-205,tool_integration,operational,,tool_integration,operational,,code_review,,,tool_integration,operational,
+Q2-206,research_analysis,distribution,,research_analysis,distribution,,research_analysis,,,research_analysis,distribution,
+Q2-207,tool_integration,operational,,tool_integration,operational,,agent_meta,,,tool_integration,operational,
+Q2-208,code_implementation,operational,repo unavailable,code_implementation,operational,,code_review,,,code_implementation,operational,repo unavailable
+Q2-209,code_implementation,operational,,code_implementation,operational,,testing_debugging,,,code_implementation,operational,
+Q2-210,other,operational,repo unavailable; broken skill/vague,other,operational,unclear: test fixture named broken-skill,agent_meta,,,other,operational,"unclear, looks like a test stub; repo unavailable"
+Q2-211,version_control,distribution,,version_control,distribution,,version_control,,,version_control,distribution,
+Q2-212,agent_meta,operational,,domain_guidance,operational,,other,,,agent_meta,operational,repo unavailable
+Q2-213,code_review,personal_config,,code_review,personal_config,architecture review; borderline planning,code_review,,,code_review,personal_config,
+Q2-214,code_review,operational,,code_review,operational,pre-commit verification; borderline testing_debugging,code_review,,,testing_debugging,operational,
+Q2-215,tool_integration,distribution,,tool_integration,distribution,,agent_meta,,,tool_integration,distribution,
+Q2-216,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,distribution,
+Q2-217,writing_content,distribution,,agent_meta,distribution,context management for large outputs,agent_meta,,,agent_meta,distribution,
+Q2-218,domain_guidance,operational,,domain_guidance,operational,,domain_guidance,,,domain_guidance,operational,
+Q2-219,tool_integration,distribution,,tool_integration,distribution,,code_implementation,,,tool_integration,distribution,repo unavailable
+Q2-220,domain_guidance,operational,,domain_guidance,distribution,,release_ops,,,domain_guidance,distribution,
+Q2-221,agent_meta,distribution,,other,distribution,emotional-support personas,writing_content,,,other,distribution,"personas for the user, not agent setup"
+Q2-222,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-223,writing_content,distribution,,writing_content,distribution,,writing_content,,,writing_content,distribution,
+Q2-224,release_ops,distribution,,release_ops,distribution,cloud networking infrastructure,tool_integration,,,release_ops,distribution,
+Q2-225,code_review,distribution,,version_control,distribution,PR to green; borderline code_review,other,,,version_control,distribution,
+Q2-226,testing_debugging,operational,,testing_debugging,operational,,other,,,testing_debugging,operational,
+Q2-227,agent_meta,distribution,context: showcase/demo,code_implementation,personal_config,coding tutor rules; borderline agent_meta,testing_debugging,,,agent_meta,personal_config,
+Q2-228,testing_debugging,operational,repo unavailable,testing_debugging,distribution,,code_review,,,testing_debugging,distribution,repo unavailable
+Q2-229,code_implementation,operational,repo unavailable,code_implementation,operational,decompilation pipeline,release_ops,,,code_implementation,operational,repo unavailable
+Q2-230,writing_content,distribution,repo unavailable,writing_content,distribution,,code_review,,,writing_content,operational,repo unavailable
+Q2-231,release_ops,operational,,release_ops,operational,,release_ops,,,release_ops,operational,
+Q2-232,agent_meta,distribution,,tool_integration,distribution,sets up agent teams on a platform; borderline agent_meta,other,,,tool_integration,distribution,
+Q2-233,code_implementation,operational,,code_implementation,operational,,release_ops,,,code_implementation,operational,
+Q2-234,domain_guidance,personal_config,,domain_guidance,personal_config,,domain_guidance,,,domain_guidance,personal_config,
+Q2-235,testing_debugging,operational,repo unavailable,code_review,operational,lint and style fixes,other,,,code_review,operational,repo unavailable
+Q2-236,agent_meta,distribution,,agent_meta,distribution,,agent_meta,,,agent_meta,distribution,
+Q2-237,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-238,code_implementation,operational,repo unavailable,code_implementation,operational,borderline security,domain_guidance,,,code_implementation,operational,repo unavailable
+Q2-239,writing_content,distribution,,writing_content,distribution,,tool_integration,,,writing_content,distribution,
+Q2-240,code_review,distribution,,code_review,distribution,,release_ops,,,code_review,distribution,
+Q2-241,writing_content,distribution,,writing_content,distribution,,code_review,,,writing_content,personal_config,
+Q2-242,code_implementation,operational,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-243,research_analysis,operational,,research_analysis,operational,,research_analysis,,,research_analysis,operational,
+Q2-244,planning,distribution,,planning,distribution,migration risk dossier; borderline release_ops,writing_content,,,planning,distribution,
+Q2-245,other,distribution,purpose: riddle practice/tutoring,other,distribution,wordplay practice game,other,,,other,distribution,riddle practice game
+Q2-246,version_control,personal_config,,version_control,personal_config,,release_ops,,,version_control,personal_config,
+Q2-247,code_implementation,distribution,,code_implementation,distribution,,code_review,,,code_implementation,distribution,
+Q2-248,release_ops,operational,,code_implementation,operational,Xcode project file management,other,,,code_implementation,operational,
+Q2-249,writing_content,personal_config,,writing_content,personal_config,daily journal notes; borderline other,other,,,writing_content,personal_config,
+Q2-250,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-251,planning,operational,repo unavailable,research_analysis,personal_config,meeting summary and task extraction; borderline planning,release_ops,,,research_analysis,personal_config,repo unavailable
+Q2-252,planning,distribution,,planning,distribution,,domain_guidance,,,planning,distribution,
+Q2-253,code_implementation,distribution,,code_implementation,operational,,code_implementation,,,code_implementation,distribution,
+Q2-254,testing_debugging,operational,repo unavailable,testing_debugging,operational,,agent_meta,,,testing_debugging,operational,repo unavailable
+Q2-255,tool_integration,operational,,tool_integration,operational,,release_ops,,,tool_integration,operational,
+Q2-256,testing_debugging,operational,,testing_debugging,operational,,domain_guidance,,,testing_debugging,operational,
+Q2-257,code_review,operational,repo unavailable,code_review,operational,,code_review,,,code_review,operational,repo unavailable
+Q2-258,code_implementation,distribution,,planning,personal_config,comprehension gate before implementation; borderline other,domain_guidance,,,planning,distribution,
+Q2-259,code_implementation,operational,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-260,code_implementation,personal_config,repo unavailable,code_implementation,personal_config,,code_implementation,,,code_implementation,personal_config,repo unavailable
+Q2-261,code_review,distribution,,code_review,distribution,,code_review,,,code_review,distribution,
+Q2-262,release_ops,distribution,,tool_integration,distribution,model fine-tuning on a cloud platform; borderline release_ops,agent_meta,,,tool_integration,distribution,
+Q2-263,agent_meta,personal_config,,agent_meta,personal_config,,code_implementation,,,agent_meta,personal_config,
+Q2-264,agent_meta,distribution,,agent_meta,distribution,,other,,,agent_meta,distribution,
+Q2-265,domain_guidance,operational,,domain_guidance,operational,,domain_guidance,,,domain_guidance,operational,repo unavailable
+Q2-266,research_analysis,distribution,,research_analysis,distribution,,other,,,research_analysis,distribution,
+Q2-267,other,operational,purpose: interactive quizzing doesn't fall under any particular category,other,operational,quizzes the user on their code,writing_content,,,other,operational,"quizzes the user, teaching not reviewing"
+Q2-268,domain_guidance,distribution,repo unavailable,domain_guidance,personal_config,,other,,,domain_guidance,personal_config,repo unavailable
+Q2-269,code_implementation,operational,,code_implementation,operational,,tool_integration,,,code_implementation,operational,
+Q2-270,research_analysis,distribution,,tool_integration,distribution,,tool_integration,,,tool_integration,distribution,
+Q2-271,domain_guidance,distribution,,domain_guidance,distribution,claim-strength rules; borderline writing_content,domain_guidance,,,domain_guidance,distribution,
+Q2-272,testing_debugging,distribution,,release_ops,operational,database incident investigation; borderline testing_debugging,testing_debugging,,,release_ops,operational,
+Q2-273,research_analysis,distribution,,research_analysis,distribution,,domain_guidance,,,tool_integration,distribution,
+Q2-274,code_review,distribution,,code_review,distribution,store policy compliance audit,writing_content,,,code_review,distribution,
+Q2-275,tool_integration,operational,,domain_guidance,operational,API reference; borderline tool_integration,domain_guidance,,,tool_integration,operational,
+Q2-276,code_implementation,operational,repo unavailable,code_implementation,operational,,domain_guidance,,,code_implementation,operational,repo unavailable
+Q2-277,code_implementation,distribution,,code_implementation,distribution,,code_implementation,,,code_implementation,distribution,
+Q2-278,testing_debugging,distribution,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-279,code_implementation,operational,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-280,release_ops,personal_config,,release_ops,personal_config,,code_implementation,,,release_ops,personal_config,
+Q2-281,tool_integration,operational,,tool_integration,operational,,agent_meta,,,tool_integration,operational,
+Q2-282,testing_debugging,operational,,testing_debugging,operational,,other,,,testing_debugging,operational,
+Q2-283,domain_guidance,distribution,,domain_guidance,distribution,wrapper pointing to another file,code_implementation,,,domain_guidance,distribution,
+Q2-284,code_implementation,operational,repo unavailable,code_implementation,operational,,other,,,code_implementation,operational,repo unavailable
+Q2-285,code_review,distribution,,code_review,distribution,website audit; borderline research_analysis,research_analysis,,,code_review,distribution,
+Q2-286,testing_debugging,distribution,,testing_debugging,distribution,,testing_debugging,,,testing_debugging,distribution,
+Q2-287,testing_debugging,operational,,testing_debugging,operational,,other,,,testing_debugging,operational,
+Q2-288,code_implementation,distribution,,code_implementation,operational,,code_implementation,,,code_implementation,operational,
+Q2-289,agent_meta,distribution,repo unavailable,agent_meta,personal_config,,agent_meta,,,agent_meta,distribution,repo unavailable
+Q2-290,research_analysis,operational,,research_analysis,operational,reverse-engineering analysis,testing_debugging,,,tool_integration,operational,
+Q2-291,research_analysis,operational,,research_analysis,operational,,domain_guidance,,,research_analysis,distribution,
+Q2-292,testing_debugging,operational,,testing_debugging,operational,,other,,,testing_debugging,distribution,
+Q2-293,agent_meta,distribution,,agent_meta,distribution,,agent_meta,,,agent_meta,distribution,
+Q2-294,code_implementation,operational,,code_implementation,operational,,other,,,code_implementation,operational,
+Q2-295,code_implementation,operational,,code_implementation,operational,,release_ops,,,code_implementation,operational,
+Q2-296,domain_guidance,operational,,domain_guidance,operational,auto-generated codebase area index,other,,,domain_guidance,operational,
+Q2-297,writing_content,operational,,writing_content,operational,documentation diagrams,code_implementation,,,writing_content,operational,repo unavailable
+Q2-298,code_implementation,distribution,,code_implementation,operational,,release_ops,,,code_implementation,operational,repo unavailable
+Q2-299,agent_meta,distribution,,agent_meta,distribution,,release_ops,,,agent_meta,distribution,
+Q2-300,writing_content,distribution,,writing_content,distribution,,tool_integration,,,writing_content,distribution,
+Q2-301,code_implementation,operational,,domain_guidance,operational,,code_implementation,,,domain_guidance,operational,
+Q2-302,domain_guidance,personal_config,,domain_guidance,personal_config,,code_implementation,,,domain_guidance,personal_config,
+Q2-303,release_ops,operational,,code_implementation,operational,,testing_debugging,,,code_implementation,operational,
+Q2-304,writing_content,distribution,,writing_content,distribution,,code_review,,,writing_content,distribution,
+Q2-305,tool_integration,distribution,,tool_integration,distribution,,domain_guidance,,,tool_integration,distribution,
+Q2-306,tool_integration,operational,,tool_integration,operational,,domain_guidance,,,tool_integration,operational,
+Q2-307,writing_content,personal_config,,writing_content,operational,,writing_content,,,writing_content,operational,
+Q2-308,code_implementation,operational,,code_implementation,operational,,writing_content,,,code_implementation,operational,
+Q2-309,agent_meta,personal_config,,agent_meta,personal_config,borderline release_ops,agent_meta,,,agent_meta,personal_config,
+Q2-310,code_implementation,operational,,code_implementation,distribution,,release_ops,,,code_implementation,personal_config,repo unavailable
+Q2-311,release_ops,personal_config,,release_ops,operational,,code_implementation,,,release_ops,operational,repo unavailable
+Q2-312,version_control,distribution,,version_control,distribution,,version_control,,,version_control,distribution,repo unavailable
+Q2-313,tool_integration,distribution,,tool_integration,distribution,,tool_integration,,,tool_integration,distribution,
+Q2-314,agent_meta,operational,,agent_meta,operational,,agent_meta,,,agent_meta,operational,
+Q2-315,research_analysis,distribution,,research_analysis,distribution,,tool_integration,,,research_analysis,distribution,
+Q2-316,research_analysis,operational,,research_analysis,operational,,research_analysis,,,research_analysis,operational,
+Q2-317,agent_meta,distribution,,research_analysis,distribution,best-of-N selection; borderline other,writing_content,,,other,distribution,picks the best of N; selection doesn't fit any code
+Q2-318,research_analysis,distribution,,research_analysis,distribution,structured extraction,writing_content,,,research_analysis,operational,
+Q2-319,code_review,operational,,code_review,operational,,version_control,,,code_review,operational,
+Q2-320,release_ops,personal_config,,release_ops,personal_config,,version_control,,,release_ops,personal_config,
+Q2-321,code_implementation,operational,,code_implementation,operational,,domain_guidance,,,code_implementation,operational,
+Q2-322,release_ops,operational,,domain_guidance,operational,,domain_guidance,,,domain_guidance,operational,
+Q2-323,writing_content,distribution,repo unavailable,writing_content,distribution,,tool_integration,,,writing_content,distribution,repo unavailable
+Q2-324,release_ops,operational,,release_ops,operational,hardware configuration,other,,,release_ops,operational,
+Q2-325,tool_integration,operational,repo unavailable,tool_integration,operational,,tool_integration,,,tool_integration,operational,repo unavailable
+Q2-326,code_review,operational,,research_analysis,distribution,research project QC; borderline code_review,domain_guidance,,,code_review,distribution,
+Q2-327,tool_integration,operational,repo unavailable,tool_integration,personal_config,,tool_integration,,,tool_integration,personal_config,repo unavailable
+Q2-328,agent_meta,operational,,agent_meta,operational,,domain_guidance,,,agent_meta,operational,
+Q2-329,testing_debugging,operational,,testing_debugging,operational,,testing_debugging,,,testing_debugging,operational,
+Q2-330,security,distribution,,security,distribution,,security,,,security,distribution,

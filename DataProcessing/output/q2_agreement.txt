@@ -1,0 +1,118 @@
+Q2 inter-rater agreement
+========================
+
+Sheets
+  Jasper     300 skills, 0 missing, 0 unexpected
+  Shahoj     300 skills, 0 missing, 0 unexpected
+  Patrick    300 skills, 0 missing, 0 unexpected
+             context: not labeled
+  Swagat     300 skills, 0 missing, 0 unexpected
+
+ALL RATERS
+----------
+
+PURPOSE (4 raters: Jasper, Shahoj, Patrick, Swagat)
+  Fleiss' kappa:          0.514
+  Cohen's kappa Jasper-Shahoj: 0.829
+  Cohen's kappa Jasper-Patrick: 0.215
+  Cohen's kappa Jasper-Swagat: 0.764
+  Cohen's kappa Shahoj-Patrick: 0.216
+  Cohen's kappa Shahoj-Swagat: 0.867
+  Cohen's kappa Patrick-Swagat: 0.213
+  All raters agree:       72 of 300 (24.0%)
+
+  category                 uses  all agree    kappa
+  code_implementation       187      13/81    0.542
+  agent_meta                146       9/78    0.439
+  tool_integration          123       4/54    0.520
+  research_analysis         113       7/48    0.560
+  writing_content           112       7/52    0.547
+  testing_debugging         109      12/39    0.721
+  domain_guidance           104       5/52    0.474
+  code_review                80       6/42    0.509
+  release_ops                61       2/35    0.419
+  other                      58       1/46    0.155
+  planning                   50       0/25    0.457
+  version_control            45       5/19    0.669
+  security                   12        1/5    0.663
+
+  Most frequent disagreements (rater pairs per skill)
+    code_implementation / domain_guidance: 52
+    agent_meta / tool_integration: 40
+    agent_meta / research_analysis: 36
+    code_implementation / release_ops: 30
+    agent_meta / other: 26
+    agent_meta / code_implementation: 25
+    code_review / writing_content: 24
+    code_implementation / writing_content: 23
+
+CONTEXT (3 raters: Jasper, Shahoj, Swagat)
+  Fleiss' kappa:          0.770
+  Cohen's kappa Jasper-Shahoj: 0.782
+  Cohen's kappa Jasper-Swagat: 0.732
+  Cohen's kappa Shahoj-Swagat: 0.798
+  All raters agree:       242 of 300 (80.7%)
+
+  category                 uses  all agree    kappa
+  operational               480    138/180    0.812
+  distribution              330     86/134    0.770
+  personal_config            90      18/46    0.654
+
+  Most frequent disagreements (rater pairs per skill)
+    distribution / operational: 62
+    distribution / personal_config: 34
+    operational / personal_config: 22
+
+FINAL RATERS
+------------
+
+PURPOSE (3 raters: Jasper, Shahoj, Swagat)
+  Fleiss' kappa:          0.820
+  Cohen's kappa Jasper-Shahoj: 0.829
+  Cohen's kappa Jasper-Swagat: 0.764
+  Cohen's kappa Shahoj-Swagat: 0.867
+  All raters agree:       230 of 300 (76.7%)
+
+  category                 uses  all agree    kappa
+  code_implementation       148      39/60    0.830
+  tool_integration          108      27/44    0.821
+  research_analysis          96      22/41    0.778
+  testing_debugging          91      28/34    0.927
+  agent_meta                 91      23/41    0.780
+  writing_content            83      25/30    0.934
+  domain_guidance            78      16/35    0.733
+  code_review                50      14/19    0.894
+  planning                   49      11/24    0.719
+  release_ops                44      11/20    0.785
+  version_control            32       8/13    0.838
+  other                      21       3/12    0.561
+  security                    9        3/3    1.000
+
+  Most frequent disagreements (rater pairs per skill)
+    code_implementation / domain_guidance: 22
+    research_analysis / tool_integration: 12
+    agent_meta / research_analysis: 8
+    planning / research_analysis: 7
+    domain_guidance / planning: 5
+    code_review / testing_debugging: 5
+    agent_meta / other: 5
+    other / tool_integration: 5
+
+CONTEXT (3 raters: Jasper, Shahoj, Swagat)
+  Fleiss' kappa:          0.770
+  Cohen's kappa Jasper-Shahoj: 0.782
+  Cohen's kappa Jasper-Swagat: 0.732
+  Cohen's kappa Shahoj-Swagat: 0.798
+  All raters agree:       242 of 300 (80.7%)
+
+  category                 uses  all agree    kappa
+  operational               480    138/180    0.812
+  distribution              330     86/134    0.770
+  personal_config            90      18/46    0.654
+
+  Most frequent disagreements (rater pairs per skill)
+    distribution / operational: 62
+    distribution / personal_config: 34
+    operational / personal_config: 22
+
+Sheet problems: 0

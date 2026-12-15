@@ -1,0 +1,15 @@
+Q2 data processing summary
+==========================
+
+Sampling pool (Q2Plan.txt, Section 1)
+Representative, valid front matter, description, body >= 200  1,601,100
+One skill per identical name and description                  1,290,583
+At most 3 skills per repository (sampling pool)                 398,265
+
+Sample
+Calibration skills                                                   30
+Labeling skills                                                     300
+Distinct repositories in sample                                     330
+location_class = skills-dir                                         171
+location_class = canonical                                           93
+location_class = other                                               66

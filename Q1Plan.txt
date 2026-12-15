@@ -1,0 +1,354 @@
+Q1 ANALYSIS PLAN
+GitSkills dataset, MSR 2027 Mining Challenge
+
+Research question: How quickly does the format spread, and which projects
+adopt it first, in terms of programming language, popularity, age, and activity?
+
+Status: The figures below come from exploratory queries on the full dataset.
+They describe the data and the sample sizes. The unweighted comparisons are
+previews, not findings. The analysis itself has not been run yet.
+
+
+================================================================================
+1. SUMMARY
+================================================================================
+
+We split the question into two parts.
+
+  Q1a. How quickly does the format spread?
+       Answered with weekly and monthly adoption curves.
+
+  Q1b. Which projects adopt it first?
+       Answered by comparing early and late adopters among repositories that
+       already existed when the format was released.
+
+The unit of analysis is the repository. A repository's adoption date is the
+earliest first commit among its files under .claude/skills/.
+
+
+================================================================================
+2. DATA USED
+================================================================================
+
+artifacts: one row per discovered SKILL.md occurrence.
+Columns used: repo_full_name, location_class, first_commit_at, dedup_primary.
+
+repos: one row per repository.
+Columns used: full_name, language, stars, forks, license, created_at.
+
+Facts about the data that drive the processing decisions:
+
+  - Identical files are grouped by file_sha. One representative per group has
+    dedup_primary = 1. Copies almost never have commit history.
+  - location_class has three values:
+      canonical    files under .claude/skills/
+      skills-dir   files under another skills/ directory
+      other        everything else
+  - Commit history was sampled unevenly. About 99.6% of canonical
+    representatives have history, against about 11.5% elsewhere. Outside
+    canonical paths, larger files were also less likely to be sampled.
+  - Once copies are counted, 73.0% of canonical files have history (272,750 of
+    373,652). The canonical subset is therefore not a census.
+  - Every repository in the dataset contains a skill. There are no non-adopters.
+  - Commit history follows a file at its current path only.
+  - stars, forks and pushed_at are snapshots from July 2026.
+
+
+================================================================================
+3. DATA PROCESSING
+================================================================================
+
+Sample funnel
+
+  Step                                                     Repositories
+  ----------------------------------------------------------------------
+  All repositories                                              282,200
+  Has at least one canonical file                                67,168
+  Has commit history for a canonical file                        58,561
+  Adopted 2025-10-01 to 2026-06-30 (UTC)                         52,075
+  Has repository metadata                                        52,068
+  Has 100 files or fewer (main sample for Q1a)                   51,410
+  Created before 2025-10-01 (main sample for Q1b)                11,323
+
+Step 3.1: Use canonical paths to date adoption.
+  Action: Consider only files where location_class = 'canonical'.
+  Reason: Sampling rates differ greatly across paths. Mixing paths would let
+  the chance of being sampled influence the adoption date.
+  Consequence: Conclusions apply to adoption under .claude/skills/, not to all
+  skill use. Among the 4,084 repositories with history in both canonical and
+  other paths, 1,228 have an earlier non-canonical file and 407 have one more
+  than 30 days earlier.
+
+Step 3.2: Aggregate from files to repositories.
+  Action: Set adopted_at to the minimum first_commit_at in each repository.
+  Reason: The question is about projects. Counting files would make a single
+  bulk commit of hundreds of skills look like hundreds of adoption events.
+
+Step 3.3: Exclude repositories without history and report the bias.
+  Action: Drop the 8,607 repositories whose canonical files have no history.
+  Reason: No adoption date can be determined for them.
+  Check: This exclusion is not random, so we report the difference.
+
+                                   With history    Without history
+    Repositories                         58,561              8,607
+    Share with 10+ stars                  12.7%               7.4%
+    Created before 2025-10               21.7%              13.2%
+
+  The main sample leans toward older, more visible repositories that contain
+  original skills. It may under-represent late adopters that only copy skills.
+
+Step 3.4: Flag repositories with complete history.
+  Action: Set full_history = true when every canonical file has history.
+  Reason: In partly covered repositories the true earliest file may be a copy
+  without history, which makes the adoption date too late.
+  Decision: Keep all repositories in the main analysis and repeat it on the
+  full_history subset (45,507 repositories in the date window). That subset
+  makes up 83% to 89% of each month, which suggests the curve shape is stable.
+
+Step 3.5: Restrict the time window.
+  Action: Keep adoption dates from 2025-10-01 to 2026-06-30 in UTC. This
+  removes 16 earlier repositories and 6,470 repositories from July 2026.
+  Reason: Earlier files predate the format and are probably unrelated files
+  with the same name. July is incomplete because collection ended around
+  2026-07-20, which would create a false decline at the end of the curve.
+
+Step 3.6: Remove unusable and catalog repositories.
+  Action: Drop 7 repositories with no metadata. Flag 658 repositories with
+  more than 100 files as is_large_repo and exclude them from the main sample.
+  Reason: Large repositories are often catalogs or mirrors that collect skills
+  rather than use them. The effect on Q1 is small because each repository
+  counts once, so the adoption curve is shown with and without them.
+  Note: We do not filter forks. Only 3 repositories have is_fork = 1.
+
+Step 3.7: Separate adopter types.
+  Action: Compute adopted_at minus the repository creation time.
+
+    Type            Rule                      Repositories    Share
+    --------------------------------------------------------------
+    new_repo        -1 day to +7 days               22,643    43.5%
+    existing_repo   more than +7 days               26,789    51.5%
+    ambiguous       less than -1 day                 2,636     5.1%
+
+  Reason: A new project that starts with skills and an existing team that adds
+  them are different behaviors. Combining them would mix adoption speed with
+  the rate at which new AI-assisted repositories are created.
+  The -1 day allowance covers developers who commit locally before creating
+  the GitHub repository. Ambiguous repositories may have been migrated. They
+  stay in the overall adoption curve but are left out of type comparisons.
+  Before analysis: Investigate why these first commits predate the repository.
+
+Step 3.8: Use a fair sample for Q1b.
+  Action: Keep repositories created before 2025-10-01.
+  Reason: Only these repositories could have adopted from the first day. A
+  repository created in 2026 cannot be an early adopter, so including it would
+  build the result into the sample.
+  Evidence: Among all existing_repo cases in the main sample, the share with
+  10+ stars drops from about 26% to about 17% between periods. In the fair sample it
+  is 32.0%, 32.5% and 29.0%, so the naive comparison overstates popularity.
+
+Step 3.9: Define periods.
+
+    Period    Adoption dates               Q1b repositories
+    -------------------------------------------------------
+    early     2025-10 through 2026-01                 1,743
+    middle    2026-02 through 2026-03                 3,586
+    late      2026-04 through 2026-06                 5,994
+
+  The boundaries are analyst choices, so we test alternatives in Section 6.
+
+Step 3.10: Prepare model variables.
+
+    Variable           Treatment                 Reason
+    ----------------------------------------------------------------------
+    stars, forks       log(x + 1)                Highly skewed; median stars
+                                                 is near zero
+    language           About 10 groups, plus     Small languages give unstable
+                       other and unlabeled       estimates
+    repo age           Days from creation to     Fixed before adoption; age at
+                       2025-10-01                adoption would be circular
+    license            Has license or not        Simple maturity signal
+    activity           Commits, 2025-07 through  Same window for all repos,
+                       2025-09 (optional)        measured before adoption
+
+Base table
+
+Run this in DuckDB on a writable copy of the database, or change CREATE TABLE
+to CREATE TEMP TABLE. The time zone must be set first. DuckDB otherwise uses
+the local machine's time zone, and month boundaries shift between computers.
+
+  SET TimeZone = 'UTC';
+
+  CREATE TABLE repo_adoption AS
+  WITH canonical AS (
+    SELECT repo_full_name,
+           count(*) AS canonical_files,
+           count(first_commit_at) AS canonical_files_with_history,
+           CAST(min(first_commit_at) AS TIMESTAMPTZ) AS adopted_at
+    FROM artifacts
+    WHERE location_class = 'canonical'
+    GROUP BY 1
+    HAVING count(first_commit_at) > 0
+  ), totals AS (
+    SELECT repo_full_name, count(*) AS total_files
+    FROM artifacts
+    GROUP BY 1
+  )
+  SELECT c.*, t.total_files, r.language, r.stars, r.forks, r.license,
+         CAST(r.created_at AS TIMESTAMPTZ) AS repo_created_at,
+         c.canonical_files = c.canonical_files_with_history AS full_history,
+         t.total_files > 100 AS is_large_repo,
+         CASE
+           WHEN c.adopted_at < CAST(r.created_at AS TIMESTAMPTZ) - INTERVAL 1 DAY
+             THEN 'ambiguous'
+           WHEN c.adopted_at <= CAST(r.created_at AS TIMESTAMPTZ) + INTERVAL 7 DAY
+             THEN 'new_repo'
+           ELSE 'existing_repo'
+         END AS adopter_type,
+         CASE
+           WHEN c.adopted_at < '2026-02-01' THEN 'early'
+           WHEN c.adopted_at < '2026-04-01' THEN 'middle'
+           ELSE 'late'
+         END AS period
+  FROM canonical c
+  JOIN totals t USING (repo_full_name)
+  JOIN repos r ON r.full_name = c.repo_full_name
+  WHERE r.created_at IS NOT NULL
+    AND c.adopted_at >= '2025-10-01'
+    AND c.adopted_at <  '2026-07-01';
+
+Expected result: 52,068 rows, of which 51,410 have is_large_repo = false.
+
+
+================================================================================
+4. Q1a: HOW QUICKLY DOES THE FORMAT SPREAD?
+================================================================================
+
+Step 4.1: Count adoption over time.
+  Compute new and cumulative adopting repositories per week and per month,
+  overall and for new_repo and existing_repo separately.
+
+  Preview (unweighted monthly adoptions, before the large-repo exclusion):
+
+    2025-10      319
+    2025-11      810
+    2025-12    1,352
+    2026-01    3,801
+    2026-02    5,755
+    2026-03    9,324
+    2026-04   10,366
+    2026-05    9,505
+    2026-06   10,836
+
+Step 4.2: Measure the growth rate.
+  Report month-over-month growth and doubling time for the period of rapid
+  growth.
+
+Step 4.3: Test for a change in growth.
+  Fit a segmented regression to log weekly adoptions. The preview suggests
+  growth may flatten around 2026-03, but the model must confirm this.
+
+Step 4.4: Track spread across languages.
+  Group languages as TypeScript, Python, JavaScript, Shell, HTML, Rust, Go,
+  C#, Java, other, and unlabeled. Then:
+    - Report each language's share by period.
+    - Compare those shares with all 282,200 repositories.
+    - Find the month each language first reaches 100 adopting repositories.
+    - Test the differences with a chi-square test and report Cramer's V.
+
+  Preview (early to late): TypeScript 31.4% to 28.6%, Python 24.7% to 22.8%,
+  JavaScript 5.2% to 7.8%. These shares were computed before the switch to UTC
+  and move slightly. Language differences may turn out to be small, which would
+  be a valid result.
+
+
+================================================================================
+5. Q1b: WHICH PROJECTS ADOPT FIRST?
+================================================================================
+
+Sample: The 11,323 repositories from Step 3.8.
+
+Step 5.1: Describe the groups.
+  Compare early, middle and late adopters on language, stars, forks, repository
+  age and license. Report Cliff's delta for numeric variables. With samples
+  this large, p-values alone are not informative.
+
+Step 5.2: Fit the model.
+  Outcome: period (early, middle, late).
+  Predictors: log(stars + 1), log(forks + 1), language group, repository age at
+  2025-10-01, license, and activity if available.
+  Method: Ordinal logistic regression. If the proportional odds assumption
+  fails, fit a binary logistic regression of early against late.
+  Report odds ratios with 95% confidence intervals.
+
+Step 5.3: Add activity (optional).
+  The dataset has no repository-level commit counts, and pushed_at is a weak
+  measure because about 70% of repositories were pushed in the last three
+  months of collection. To measure activity directly:
+    - Draw about 3,000 repositories, stratified by period and star level.
+    - Use the GitHub GraphQL history(since, until) field to count commits on
+      the default branch from 2025-07-01 through 2025-09-30.
+    - Add log(commits + 1) to the model and compare the other coefficients
+      with and without it.
+
+  This needs one small script, not a crawler. If it is skipped, the paper must
+  state that activity was not adequately measured.
+
+
+================================================================================
+6. ROBUSTNESS CHECKS
+================================================================================
+
+  Check                 Sample or change                  What we look for
+  -----------------------------------------------------------------------------
+  Complete history      full_history = true               Same curve shape
+  All skill paths       All 113,834 repositories with     Same overall trend
+                        any history (dates are upper
+                        bounds)
+  All files covered     49,098 repositories with history  Same overall trend
+                        for every file
+  Large repositories    Include is_large_repo = true      Result does not
+                                                          depend on the filter
+  Period boundaries     End early period at 2025-12       Same direction of
+                        or 2026-02                        model coefficients
+  Adopter threshold     Use 1 or 30 days instead of 7     Same type comparison
+
+
+================================================================================
+7. DELIVERABLES
+================================================================================
+
+  Figure 1   Adoption curve by adopter type, with any change point.
+  Figure 2   Language share over time.
+  Table 1    Language shares compared with all repositories.
+  Table 2    Early, middle and late adopter characteristics.
+  Table 3    Regression results.
+  Table 4    Robustness check summary.
+
+The work is complete when all of these exist, the SQL and scripts reproduce the
+numbers from the database, and the limitations below appear in the paper.
+
+
+================================================================================
+8. THREATS TO VALIDITY
+================================================================================
+
+  Limited scope: The main results describe adoption under .claude/skills/, not
+  every repository that uses skills.
+
+  Missing history: Copies usually have no history, and 8,607 repositories with
+  canonical files are excluded. These repositories are newer and less popular.
+
+  Approximate dates: History follows the current file path, so moving a file
+  makes its date too late. Commit dates also describe repository history, not
+  necessarily when a skill began to be used.
+
+  Snapshot variables: Stars and forks were measured in July 2026, after
+  adoption. Adoption could also have increased popularity, so we report
+  associations, not causes.
+
+  No comparison group: The dataset contains adopters only. We can compare early
+  and late adoption, but we cannot say which projects are more likely to adopt.
+
+  Survivorship: Repositories deleted or made private before collection are
+  missing. GitHub code search also covers default branches only and has other
+  indexing limits.

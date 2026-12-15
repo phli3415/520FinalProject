@@ -1,0 +1,224 @@
+GitSkills dataset, MSR 2027 Mining Challenge
+
+This guideline explains how to label the Q2 sample. Read it fully before you
+start, and keep it open while labeling.
+
+Version 1.0, final. The categories in Section 4 are fixed for this round of
+labeling. Do not change this document while labeling is in progress.
+
+
+================================================================================
+1. WHAT YOU WILL LABEL
+================================================================================
+
+The sample has 330 skills.
+
+  Q2-001 to Q2-030   Not used. These were reserved for a calibration meeting,
+                     which the team decided to skip. Do not label them.
+  Q2-031 to Q2-330   Labeling set. Each team member labels all 300 skills
+                     independently.
+
+Files, all in DataProcessing/output/:
+
+  q2_labels_rater_YourName.csv   Template for the 300 labeling skills
+  q2_skill_texts/Q2-xxx.md       Full text of each skill
+  q2_sample.csv                  All sample details
+
+Copy the template and replace YourName with your own name, for example
+q2_labels_rater_Patrick.csv. Do not edit the template itself.
+
+Each skill receives two labels:
+
+  purpose   What task the skill helps the user complete.
+  context   What kind of repository the skill appears in.
+
+
+================================================================================
+2. PROCEDURE
+================================================================================
+
+Each member labels all 300 skills independently.
+
+  1. Open your own sheet only, q2_labels_rater_<YourName>.csv.
+  2. For each row, read the saved text in q2_skill_texts/, then open repo_url
+     to judge the context.
+  3. Enter one purpose code and one context code. Fill in every row.
+  4. Do not discuss labels or look at other members' sheets until everyone has
+     finished.
+  5. You may revise your own earlier labels before submitting.
+
+
+================================================================================
+3. GENERAL RULES
+================================================================================
+
+  - Label from the saved text in q2_skill_texts/, not from the GitHub page. The
+    file online may have changed or been removed since July 2026.
+  - Read the name, the description, and enough of the body to understand the
+    main task. You do not need to read every line of long skills.
+  - Type label codes exactly as defined: lowercase, no spaces, no extra
+    words. The kappa calculation treats any spelling difference as a different
+    label.
+  - Give exactly one label per column. Never leave a cell empty.
+  - Use translation tools for non-English text.
+  - Use the notes column for doubts, unavailable repositories, or suggestions
+    for new categories. Notes do not affect kappa.
+
+
+================================================================================
+4. PURPOSE
+================================================================================
+
+Question to ask: "What task does this skill help the user complete?"
+
+Rules
+
+  - Classify by task, not by technology or domain. For example, a skill that
+    reviews Python code and a skill that reviews Rust code are both code
+    review.
+  - If a skill covers several tasks, choose its main one: the task named in the
+    description, or the one that most of the body is about.
+  - If the skill is a workflow, choose the outcome it produces. For example, a
+    skill that runs tests, bumps the version, and tags a release is about
+    releasing.
+  - Use "other" only when no category fits. Explain why in notes.
+  - Use "other" with the note "unclear" when the text is a placeholder, empty
+    or broken, or too vague to judge.
+
+Categories
+
+These categories were prepared from skills in the sampling pool that are not
+part of the 330-skill sample. Using English keywords in the name and
+description, about 88% of 20,000 such skills matched one of them.
+
+  code_implementation
+      Write, change, or refactor code, including project scaffolding and
+      building user interfaces.
+      Example names: implement, refactor, frontend-design
+
+  code_review
+      Review code or pull requests for quality, style, and conventions.
+      Example names: code-review, pr-review
+
+  testing_debugging
+      Write or run tests, verify results, or diagnose and fix errors.
+      Example names: tdd, testing, systematic-debugging
+
+  security
+      Security audits, vulnerability checks, and checks of secrets or
+      permissions.
+      Example names: security-review, security-audit
+
+  version_control
+      Commits, branches, merges, and creating pull requests.
+      Example names: commit, create-pr, git-workflow
+
+  release_ops
+      Builds, releases, deployment, CI/CD, infrastructure, environment setup,
+      and system monitoring.
+      Example names: release, deploy, ship
+
+  planning
+      Requirements and specifications, task breakdown, brainstorming, project
+      management, retrospectives, and handoffs.
+      Example names: plan, brainstorming, handoff
+
+  writing_content
+      Write documentation, READMEs, blog posts, marketing copy, or slides, or
+      rewrite prose.
+      Example names: docs, blog-generator
+
+  research_analysis
+      Gather information, investigate, summarize, analyze data, or produce
+      study notes.
+      Example names: research, analyze
+
+  tool_integration
+      Connect to or operate a specific external service, platform, or tool,
+      such as Slack, Feishu, Jira, a browser, or an API.
+      Example names: feishu, browser
+
+  agent_meta
+      Manage the agent itself: create skills, write prompts, manage memory,
+      set behavior rules, or coordinate multiple agents.
+      Example names: skill-creator, memory
+
+  domain_guidance
+      Provide knowledge, conventions, or best practices for a domain or
+      framework, without a specific task to complete.
+      Example names: C++ mental models, design guidelines
+
+  other
+      No other category fits. Explain why in notes.
+
+Boundary rules
+
+  1. Security review: A review mainly about security is security. A general
+     code review is code_review.
+  2. Testing and debugging: These form one category, because skills such as
+     "write a test that reproduces the bug" are hard to split.
+  3. Workflows: Choose the final outcome. "Run tests, bump the version, tag" is
+     release_ops. "Commit and open a pull request" is version_control when the
+     commit process is the focus.
+  4. Task or knowledge: If the skill tells the agent to complete something,
+     classify by that task. If it only provides knowledge or conventions with
+     no specific task, use domain_guidance.
+  5. Documentation: Writing technical documentation is writing_content. A
+     changelog produced as part of a release process is release_ops.
+  6. Tools: If operating an external service is the core of the skill, use
+     tool_integration. If a tool is only used along the way to another task,
+     classify by that task.
+
+
+================================================================================
+5. CONTEXT
+================================================================================
+
+Question to ask: "What is this repository mainly for?"
+
+Look at the repository as a whole: its README, file tree, and description. Do
+not judge from the skill alone.
+
+  Code              Definition
+  -----------------------------------------------------------------------------
+  operational       The repository is a real project, such as an application,
+                    library, service, research code, or documentation set. The
+                    skill helps people work on that project.
+
+  distribution      The repository mainly exists to share skills, or to give
+                    others a starting point or an example. Includes skill
+                    catalogs, marketplaces, mirrors, plugin or skill packs,
+                    templates, starter kits, tutorials, demos, and course
+                    material.
+
+  personal_config   The repository holds one person's own setup, such as
+                    dotfiles, personal agent configuration, or a private
+                    toolkit for their own workflow. It is not presented as
+                    something for others to install or reuse.
+
+Boundary rules
+
+  - Published skill pack that others install: distribution, even if it
+    belongs to one person.
+  - Personal skill collection without installation instructions or an
+    audience: personal_config.
+  - Real product that also ships a few example skills: operational.
+  - Template or starter project with real but generic code: distribution.
+  - Repository deleted, private, or with no README: judge from the repository
+    name, the file path, and the skill text. Add "repo unavailable" in notes.
+
+
+================================================================================
+6. AFTER LABELING
+================================================================================
+
+  1. Compute Fleiss' kappa separately for purpose and for context, using the
+     four labels of each skill. The target is at least 0.7.
+  2. If a value is below 0.7, find the categories with the most disagreement.
+     Revise their definitions, or merge similar categories (for example
+     security into code_review, or version_control into release_ops). Record
+     the changes in a new version of this guideline, then relabel the affected
+     skills.
+  3. Final labels: if at least three of the four labels match, use that label.
+     Resolve all other cases, such as 2:2 or 2:1:1 splits, through team
+     discussion.
