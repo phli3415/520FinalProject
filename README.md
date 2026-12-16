@@ -38,11 +38,12 @@ Expected from `q1_build_base.py`: 52,068 repos; 51,410 in the Q1a sample; 11,323
 
 | Report item | Script | Output |
 |---|---|---|
-| Figure 1: monthly adoption | `q1a_curve.py` | `results/q1a_monthly.png` |
-| RQ1a growth rate + break point (segmented regression) | `q1a_segmented.py` | `results/q1a_segmented.txt`, `results/q1a_figure1.png` |
-| Table 2: early vs late adopters | `q1b_early_adopters.py` | `results/q1b_descriptives.csv` |
-| Table 3: ordinal regression | `q1b_early_adopters.py` | `results/q1b_ordinal.csv` |
-| RQ1b checks (cut points, boundaries) | `q1b_early_adopters.py` | `results/q1b_binary.csv`, `results/q1b_robustness.csv` |
+| Figure 1: weekly adoptions with segmented fit | q1a_segmented.py | results/q1a_figure1.png |
+| RQ1a growth rate + break point (segmented regression, BIC) | q1a_segmented.py | results/q1a_segmented.txt |
+| Monthly adoption chart (not in the report) | q1a_curve.py | results/q1a_monthly.png |
+| Table 3: early, middle and late adopters | q1b_early_adopters.py | results/q1b_descriptives.csv |
+| Table 4: ordinal regression | q1b_early_adopters.py | results/q1b_ordinal.csv |
+| RQ1b checks (cut points, boundaries) | q1b_early_adopters.py | results/q1b_binary.csv, results/q1b_robustness.csv |
 
 Expected from `q1b_early_adopters.py`: 11,323 repos (early 1,743; middle 3,586; late 5,994).
 
